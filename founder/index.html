@@ -41,6 +41,10 @@
     h1 { font-size: clamp(3.25rem,6.8vw,6.4rem); line-height: .99; letter-spacing: -.05em; }
     h1 span { display: block; }
     .lead { margin-top: 1.7rem; max-width: 35rem; font-size: clamp(1.08rem,1.55vw,1.32rem); line-height: 1.55; color: var(--muted); }
+    .facts { margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+    .facts div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+    .facts dt { font-size: .875rem; color: var(--muted); }
+    .facts dd { margin: .15rem 0 0; }
     figure img { width: 100%; height: auto; aspect-ratio: 1; display: block; }
     figcaption { margin-top: .6rem; font: .875rem/1.5 var(--sans); color: var(--muted); }
     .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,5rem); border-top: 1px solid var(--line); padding-block: clamp(2.5rem,5vw,4.25rem); }
@@ -84,6 +88,16 @@
         "additionalName": "Pratap",
         "familyName": "Gauns",
         "jobTitle": "Founder and Chief Executive Officer",
+        "birthDate": "1998-10-23",
+        "alumniOf": [
+          {"@type": "CollegeOrUniversity", "name": "Birla Institute of Technology and Science, Pilani", "alternateName": "BITS Pilani"},
+          {"@type": "CollegeOrUniversity", "name": "Goa University"},
+          {"@type": "CollegeOrUniversity", "name": "Padre Conceicao College of Engineering"}
+        ],
+        "hasCredential": [
+          {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "M.Tech in Software Engineering", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Birla Institute of Technology and Science, Pilani"}},
+          {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "B.E. in Information Technology", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Goa University"}}
+        ],
         "description": "Founder and CEO of ATLAS CORPORATION, a Goa-based e-commerce business selling electronics, computers and home appliances.",
         "url": "https://dattarajgauns.com/",
         "image": "https://atlas-corporation.in/founder/dattaraj-pratap-gauns.jpg",
@@ -117,6 +131,16 @@
         <p class="role">Founder &amp; CEO</p>
         <h1><span>Dattaraj</span> Pratap Gauns</h1>
         <p class="lead">Dattaraj founded ATLAS CORPORATION in Goa on 1 January 2026. The company sells consumer electronics, computers and home appliances online.</p>
+        <dl class="facts" aria-label="Quick facts">
+          <div>
+            <dt>Born</dt>
+            <dd><time id="profile-birth" datetime="1998-10-23">23 October 1998</time><span id="profile-age"></span></dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>M.Tech in Software Engineering, BITS Pilani<br>B.E. in Information Technology, Goa University</dd>
+          </div>
+        </dl>
       </div>
       <figure>
         <img src="dattaraj-pratap-gauns.jpg" width="1254" height="1254" alt="Portrait of Dattaraj Pratap Gauns in a dark jacket and white shirt" fetchpriority="high">
@@ -126,7 +150,7 @@
     <div class="story">
       <section id="biography" aria-labelledby="bio-title">
         <h2 id="bio-title">From software to retail</h2>
-        <p>Dattaraj uses the name Dattaraj Gauns professionally. His surname is also spelled Gawas, as in Dattaraj Gawas and Dattaraj Pratap Gawas. He worked at IBM and holds an M.Tech in Software Engineering from BITS Pilani. With ATLAS, his work shifted from software to the devices people buy for their homes and workplaces.</p>
+        <p>Dattaraj uses the name Dattaraj Gauns professionally. His surname is also spelled Gawas, as in Dattaraj Gawas and Dattaraj Pratap Gawas. He studied Information Technology at Padre Conceicao College of Engineering. The <a href="https://pccegoa.edu.in/wp-content/uploads/2023/04/PCCE-IT-BATCH-2017-2021.pdf#page=1">college placement record</a> lists him in the 2021 graduating class and records his placement at IBM. He later studied software engineering at BITS Pilani.</p>
         <div class="links"><a href="https://dattarajgauns.com/#dg-about">Full biography</a><a href="https://dattarajgauns.com/1-january-2026-the-beginning-of-atlas-corporation/">The founding of ATLAS</a></div>
       </section>
       <section aria-labelledby="school-title">
@@ -137,5 +161,21 @@
     </div>
   </main>
   <footer id="contact"><div class="wrap footer-row"><span>Contact Dattaraj</span><a href="mailto:dattaraj@atlas-corporation.in">dattaraj@atlas-corporation.in</a></div></footer>
+  <script type="module">
+    // Show the current age on the birthday in Goa. The birth date is also readable without JavaScript.
+    const birth = document.getElementById("profile-birth");
+    const [birthYear, birthMonth, birthDay] = birth.dateTime.split("-").map(Number);
+    const today = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric"
+    }).formatToParts(new Date());
+    const datePart = type => Number(today.find(part => part.type === type).value);
+    const month = datePart("month");
+    const beforeBirthday = month < birthMonth || (month === birthMonth && datePart("day") < birthDay);
+    const age = datePart("year") - birthYear - Number(beforeBirthday);
+    document.getElementById("profile-age").textContent = ` (age ${age})`;
+  </script>
 </body>
 </html>
